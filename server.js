@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { normalizeForm, validateForm } from './src/validate.js';
+import { normalizeForm } from './src/normalize.js';
+import { validateForm } from './src/validate.js';
 const port = process.env.PORT ?? 4173;
 const bookings = [];
 http.createServer(async (req, res) => {
