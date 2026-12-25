@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { normalizeForm } from './src/normalize.js';
 import { validateForm } from './src/validate.js';
 const port = process.env.PORT ?? 4173;
 const bookings = [];
@@ -7,7 +8,7 @@ http.createServer(async (req, res) => {
   if (req.method === 'POST' && req.url === '/apply') {
     let body = '';
     for await (const c of req) body += c;
-    const f = Object.fromEntries(new URLSearchParams(body));
+    const f = normalizeForm(Object.fromEntries(new URLSearchParams(body)));
     const errors = validateForm(f);
     res.setHeader('content-type', 'application/json; charset=utf-8');
     if (Object.keys(errors).length) { res.statusCode = 400; return res.end(JSON.stringify({ errors })); }
