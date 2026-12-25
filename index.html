@@ -1,6 +1,7 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>陶芸教室 申し込み</title><h1>陶芸教室 申し込み</h1>
 <form id="f"><label>お名前 <input name="name"></label><p><label>電話番号 <input name="phone"></label><p>
-<label>郵便番号 <input name="zip"></label><p><label>人数 <input name="count"></label><p><button>申し込む</button></form><p id="out"></p>
+<label>郵便番号 <input name="zip"></label><p><label>人数 <input name="count"></label><p>キャンセルは開催日の前日まで</p>
+<p><button>申し込む</button></form><p id="out"></p>
 <script>f.onsubmit=async e=>{e.preventDefault();const r=await fetch('/apply',{method:'POST',body:new URLSearchParams(new FormData(f))});
 const j=await r.json();out.textContent=j.ok?`受け付けました（合計 ${j.total}円）`:Object.values(j.errors).join(' / ')}</script></html>
