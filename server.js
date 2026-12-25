@@ -1,7 +1,7 @@
+import { checkCapacity } from './src/capacity.js';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { validateForm } from './src/validate.js';
-import { checkCapacity } from './src/capacity.js';
 const port = process.env.PORT ?? 4173;
 const bookings = [];
 http.createServer(async (req, res) => {
